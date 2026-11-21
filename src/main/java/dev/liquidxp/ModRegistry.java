@@ -1,7 +1,7 @@
 package dev.liquidxp;
 
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.world.item.Item;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -47,7 +47,7 @@ public class ModRegistry {
                     .sound(SoundType.METAL)
                     .noOcclusion()));
 
-    public static final DeferredItem<Item> XP_DRAIN_PLATE_ITEM = ITEMS.registerSimpleBlockItem("xp_drain_plate", XP_DRAIN_PLATE);
+    public static final DeferredItem<BlockItem> XP_DRAIN_PLATE_ITEM = ITEMS.registerSimpleBlockItem("xp_drain_plate", XP_DRAIN_PLATE);
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<XpDrainPlateBlockEntity>> XP_DRAIN_PLATE_BE =
             BLOCK_ENTITIES.register("xp_drain_plate",

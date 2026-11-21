@@ -1,6 +1,6 @@
 package dev.liquidxp;
 
-import com.simibubi.create.content.fluids.OpenEndedPipe;
+import com.simibubi.create.api.effect.OpenPipeEffectHandler;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
@@ -25,7 +25,7 @@ public class LiquidXP {
 
     private void onCommonSetup(FMLCommonSetupEvent event) {
         // Makes open-ended Create pipes spawn XP orbs when Liquid XP flows out of them.
-        event.enqueueWork(() -> OpenEndedPipe.registerEffectHandler(new XpPipeEffect()));
+        event.enqueueWork(() -> OpenPipeEffectHandler.REGISTRY.register(ModRegistry.LIQUID_XP.get(), new XpPipeEffect()));
     }
 
     private void onCapabilities(RegisterCapabilitiesEvent event) {
