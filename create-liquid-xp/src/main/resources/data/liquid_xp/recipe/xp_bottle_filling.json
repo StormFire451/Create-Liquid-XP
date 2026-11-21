@@ -1,0 +1,10 @@
+{
+  "type": "create:filling",
+  "ingredients": [
+    { "item": "minecraft:glass_bottle" },
+    { "fluid": "liquid_xp:liquid_xp", "amount": 7 }
+  ],
+  "results": [
+    { "id": "minecraft:experience_bottle" }
+  ]
+}
