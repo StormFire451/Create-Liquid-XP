@@ -1,6 +1,6 @@
 # Create: Liquid XP (NeoForge 1.21.1, Create 6.0.10)
 
-- **XP Drain Plate**: stand on it and it drains XP into an internal 10,000 mB tank (50 XP/tick by default).
+- **XP Drain Plate**: stand on it (a carpet on top is fine) and it drains XP into an internal 10,000 mB tank (50 XP/tick by default).
   Right-click it to see the tank level. Pipes can pull Liquid XP out of any side.
 - **Liquid XP**: 1 XP point = 1 mB.
 - **Bottling**: Create Spout over a glass bottle, 7 mB -> Bottle o' Enchanting.

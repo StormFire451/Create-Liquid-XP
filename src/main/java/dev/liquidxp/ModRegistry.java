@@ -44,8 +44,7 @@ public class ModRegistry {
             () -> new XpDrainPlateBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.METAL)
                     .strength(2.0F)
-                    .sound(SoundType.METAL)
-                    .noOcclusion()));
+                    .sound(SoundType.METAL)));
 
     public static final DeferredItem<BlockItem> XP_DRAIN_PLATE_ITEM = ITEMS.registerSimpleBlockItem("xp_drain_plate", XP_DRAIN_PLATE);
 

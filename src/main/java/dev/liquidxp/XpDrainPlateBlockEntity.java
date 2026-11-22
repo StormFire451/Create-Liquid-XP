@@ -51,8 +51,8 @@ public class XpDrainPlateBlockEntity extends BlockEntity {
         int rate = Config.DRAIN_PER_TICK.get();
 
         BlockPos p = getBlockPos();
-        // Plate is 4/16 tall; players standing on it have their feet at y + 0.25
-        AABB box = new AABB(p.getX(), p.getY() + 0.2, p.getZ(), p.getX() + 1, p.getY() + 0.6, p.getZ() + 1);
+        // Full block: feet are at y + 1.0 (y + 1.0625 on a carpet), so check the space just above the top face
+        AABB box = new AABB(p.getX(), p.getY() + 1.0, p.getZ(), p.getX() + 1, p.getY() + 1.3, p.getZ() + 1);
 
         for (ServerPlayer player : level.getEntitiesOfClass(ServerPlayer.class, box)) {
             if (space <= 0) break;
