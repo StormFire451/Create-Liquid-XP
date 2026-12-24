@@ -1,0 +1,9 @@
+{
+  "containers": [],
+  "equivalent_fluids": "liquid_xp:liquid_xp",
+  "flowing_texture": "liquid_xp:block/liquid_xp_flow",
+  "still_texture": "liquid_xp:block/liquid_xp_still",
+  "luminosity": 10,
+  "tint_method": "no_tint",
+  "translation_key": "fluid_type.liquid_xp.liquid_xp"
+}

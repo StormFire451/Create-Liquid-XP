@@ -1,6 +1,6 @@
 plugins {
     id 'java-library'
-    id 'net.neoforged.moddev' version '2.0.78'
+    id 'net.neoforged.moddev' version '2.0.149'
 }
 
 version = mod_version
@@ -20,16 +20,35 @@ repositories {
 
 neoForge {
     version = neo_version
+    runs {
+        // ./gradlew runServer: put Create (+ optional Supplementaries, Moonlight, Create Low Heated) jars in run/mods.
+        server {
+            server()
+            programArgument "--nogui"
+            systemProperty "liquidxp.selftest", "true"
+        }
+    }
+    mods {
+        liquid_xp { sourceSet sourceSets.main }
+    }
 }
 
 dependencies {
-    // Fallback: if you drop a Create jar into the libs/ folder it is used instead of downloading one.
-    def localCreate = fileTree(dir: 'libs', include: 'create-*.jar')
+    // Compile-only, never bundled. Drop the jars from the modpack's mods folder into libs/.
+    // Create is required at runtime; Supplementaries + Moonlight are optional (compat class is only
+    // loaded when Supplementaries is present).
+    def localCreate = fileTree(dir: 'libs', include: 'create-1.21.1-*.jar')
     if (!localCreate.isEmpty()) {
         compileOnly localCreate
     } else {
         compileOnly("com.simibubi.create:create-${minecraft_version}:${create_version}:slim") { transitive = false }
     }
+    compileOnly fileTree(dir: 'libs', include: ['supplementaries-*.jar', 'moonlight-*.jar', 'amendments-*.jar'])
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('META-INF/neoforge.mods.toml') { expand version: project.version }
 }
 
 tasks.withType(JavaCompile).configureEach {

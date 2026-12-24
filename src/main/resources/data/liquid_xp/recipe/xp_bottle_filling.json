@@ -1,10 +1,18 @@
 {
   "type": "create:filling",
   "ingredients": [
-    { "item": "minecraft:glass_bottle" },
-    { "fluid": "liquid_xp:liquid_xp", "amount": 7 }
+    {
+      "item": "minecraft:glass_bottle"
+    },
+    {
+      "type": "neoforge:single",
+      "amount": 7,
+      "fluid": "liquid_xp:liquid_xp"
+    }
   ],
   "results": [
-    { "id": "minecraft:experience_bottle" }
+    {
+      "id": "minecraft:experience_bottle"
+    }
   ]
 }

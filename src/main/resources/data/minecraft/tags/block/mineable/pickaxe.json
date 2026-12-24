@@ -1,1 +1,6 @@
-{ "values": [ "liquid_xp:xp_drain_plate" ] }
+{
+  "values": [
+    "liquid_xp:xp_drain_plate",
+    "liquid_xp:xp_cauldron"
+  ]
+}

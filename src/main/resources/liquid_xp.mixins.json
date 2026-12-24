@@ -1,0 +1,16 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.liquidxp.mixin",
+  "plugin": "dev.liquidxp.compat.LiquidXpMixinPlugin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "SoftFluidTankMixin",
+    "SoftFluidStackImplMixin",
+    "FluidsHelperImplMixin",
+    "FaucetBlockTileMixin",
+    "LiquidCauldronTileMixin",
+    "ModCauldronBlockMixin"
+  ],
+  "injectors": { "defaultRequire": 1 }
+}

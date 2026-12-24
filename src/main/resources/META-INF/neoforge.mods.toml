@@ -4,12 +4,16 @@ license = "MIT"
 
 [[mods]]
 modId = "liquid_xp"
-version = "1.0.0"
+version = "${version}"
 displayName = "Create: Liquid XP"
 description = '''
-Adds Liquid XP (1 XP point = 1 mB) and an XP Drain Plate that converts the XP of players standing on it into Liquid XP.
-Pipe it, bottle it with a Create spout (7 mB per Bottle o' Enchanting), or pour it from an open pipe to spawn XP orbs.
+Liquid XP for Create at one density everywhere: 1 mB = 1 XP, Nugget of Experience = 111 XP, Block of Experience = 1000 XP.
+XP Drain Plate, basin + honeycomb -> Block of Experience (low heat), XP cauldron (honeycomb + campfire),
+item drain / spout support, and optional Supplementaries jar + faucet integration.
 '''
+
+[[mixins]]
+config = "liquid_xp.mixins.json"
 
 [[dependencies.liquid_xp]]
 modId = "neoforge"
@@ -29,5 +33,34 @@ side = "BOTH"
 modId = "create"
 type = "required"
 versionRange = "[6.0.0,)"
+ordering = "AFTER"
+side = "BOTH"
+
+# Optional: load after these so our data (soft fluid override) wins over theirs.
+[[dependencies.liquid_xp]]
+modId = "moonlight"
+type = "optional"
+versionRange = "*"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.liquid_xp]]
+modId = "supplementaries"
+type = "optional"
+versionRange = "*"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.liquid_xp]]
+modId = "createlowheated"
+type = "optional"
+versionRange = "*"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.liquid_xp]]
+modId = "amendments"
+type = "optional"
+versionRange = "*"
 ordering = "AFTER"
 side = "BOTH"

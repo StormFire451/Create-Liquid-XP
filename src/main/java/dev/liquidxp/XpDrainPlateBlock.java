@@ -13,10 +13,33 @@ import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.VoxelShape;
 
 import javax.annotation.Nullable;
 
 public class XpDrainPlateBlock extends Block implements EntityBlock {
+    /** Matches the 13 px tall Blockbench model. */
+    public static final double HEIGHT = 13.0 / 16.0;
+    private static final VoxelShape SHAPE = Block.box(0, 0, 0, 16, 13, 16);
+
+    @Override
+    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        return SHAPE;
+    }
+
+    @Override
+    protected boolean hasAnalogOutputSignal(BlockState state) {
+        return true;
+    }
+
+    @Override
+    protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos) {
+        if (!(level.getBlockEntity(pos) instanceof XpDrainPlateBlockEntity be) || be.getFluidAmount() <= 0) return 0;
+        return Math.min(15, 1 + Math.round(14f * be.getFluidAmount() / XpDrainPlateBlockEntity.CAPACITY));
+    }
+
     public XpDrainPlateBlock(Properties properties) {
         super(properties);
     }

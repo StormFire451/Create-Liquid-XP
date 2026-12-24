@@ -1,5 +1,15 @@
 {
   "block.liquid_xp.xp_drain_plate": "XP Drain Plate",
+  "block.liquid_xp.xp_cauldron": "Liquid XP Cauldron",
   "fluid_type.liquid_xp.liquid_xp": "Liquid XP",
-  "message.liquid_xp.tank": "%s / %s mB Liquid XP"
+  "message.liquid_xp.tank": "%s / %s mB Liquid XP",
+  "message.liquid_xp.cauldron_not_full": "The cauldron needs 1000 mB of Liquid XP",
+  "message.liquid_xp.cauldron_needs_heat": "Needs a lit campfire underneath",
+  "message.liquid_xp.jar_not_empty": "This jar already holds something else",
+  "message.liquid_xp.jar_other_fluid": "This jar holds a different liquid",
+  "message.liquid_xp.jar_unlinked": "Supplementaries' experience fluid is not linked to Liquid XP (data override missing)",
+  "message.liquid_xp.jar_empty": "The jar has no XP in it",
+  "message.liquid_xp.jar_full": "The jar is full",
+  "message.liquid_xp.jar_need_xp": "You need at least %s XP",
+  "message.liquid_xp.jar_contents": "Jar: %s / %s XP"
 }

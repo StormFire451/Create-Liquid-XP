@@ -25,7 +25,10 @@ public class XpUtil {
 
     public static void setTotal(Player player, int total) {
         if (total < 0) total = 0;
-        int level = 0;
+        // Start near the answer instead of counting up from 0 (matters for players with thousands of levels).
+        int level = Math.max(0, (int) Math.floor((162.5 + Math.sqrt(Math.max(0, 162.5 * 162.5 - 18 * (2220 - total)))) / 9.0) - 2);
+        if (total < totalForLevel(32)) level = 0;
+        while (level > 0 && totalForLevel(level) > total) level--;
         while (totalForLevel(level + 1) <= total) level++;
         int remainder = total - totalForLevel(level);
         player.experienceLevel = level;
